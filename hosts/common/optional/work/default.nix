@@ -9,7 +9,9 @@
     deepchannel
     dbeaver-bin
     claude-code
+    uv
   ];
+  programs.nix-ld.enable = true;
 
   sops.secrets = {
     "openvpn/boletia/prod/auth-user-pass" = {

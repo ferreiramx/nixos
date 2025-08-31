@@ -15,8 +15,9 @@
       ../common/optional/desktop/office
       ../common/optional/desktop/media
       ../common/optional/desktop/web
-      ../common/optional/desktop/dm/gdm
+      ../common/optional/desktop/dm/sddm
       ../common/optional/desktop/wm/hyprland
+      ../common/optional/desktop/wm/kde
       ../common/optional/filesystem
       ../common/optional/games
       ../common/optional/graphics/amd
