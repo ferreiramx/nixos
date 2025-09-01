@@ -16,8 +16,9 @@
       ../common/optional/desktop/media
       ../common/optional/desktop/web
       ../common/optional/desktop/dm/sddm
-      ../common/optional/desktop/wm/hyprland
+      # ../common/optional/desktop/wm/hyprland  # Disabled to avoid conflicts with niri
       ../common/optional/desktop/wm/kde
+      ../common/optional/desktop/wm/niri
       ../common/optional/filesystem
       ../common/optional/games
       ../common/optional/graphics/amd
@@ -36,7 +37,7 @@
   networking.hostName = "mugendramon";
   time.timeZone = "America/Mexico_City";
   # i18n.defaultLocale = "en_US.utf8";
-  services.displayManager.defaultSession = "hyprland";
+  services.displayManager.defaultSession = "niri";
   services.xserver = {
     xkb = {
       layout = "us";
