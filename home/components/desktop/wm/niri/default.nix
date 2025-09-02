@@ -2,38 +2,8 @@
 let
   colors = config.colorScheme.palette;
   nix-colors-lib = inputs.nix-colors.lib-contrib { inherit pkgs; };
-  wallpaper = nix-colors-lib.nixWallpaperFromScheme {
-    scheme = config.colorScheme;
-    width = vars.screen.width;
-    height = vars.screen.height;
-    logoScale = 5.0;
-  };
 in
 {
-  imports = [
-    ../../rofi
-    ../../dunst
-    ../../eww
-  ];
-
-  # Wallpaper service
-  systemd.user.services.swww = {
-    Unit = {
-      Description = "Wayland wallpaper daemon";
-      After = [ "graphical-session-pre.target" ];
-      PartOf = [ "graphical-session.target" ];
-    };
-    Service = {
-      Type = "simple";
-      ExecStart = "${pkgs.swww}/bin/swww-daemon";
-      ExecStartPost = "${pkgs.bash}/bin/bash -c 'sleep 1 && ${pkgs.swww}/bin/swww img ${wallpaper}'";
-      Restart = "on-failure";
-    };
-    Install = {
-      WantedBy = [ "graphical-session.target" ];
-    };
-  };
-
   # Write Niri configuration in KDL format
   xdg.configFile."niri/config.kdl".text = ''
     // Input configuration
@@ -87,17 +57,17 @@ in
       }
       
       preset-column-widths {
-        proportion 0.33333
+        proportion 0.34
         proportion 0.5
       }
       
-      default-column-width { proportion 0.33333; }
+      default-column-width { proportion 0.34; }
     }
 
     // Spawn at startup
-    spawn-at-startup "${pkgs.eww}/bin/eww" "open" "bar"
-
-    // Window rules
+    spawn-at-startup "noctalia-shell"
+    spawn-at-startup "xwayland-satellite"
+    spawn-at-startup "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1"
 
     // No client-side decorations
     prefer-no-csd
@@ -107,7 +77,8 @@ in
       geometry-corner-radius 12
       clip-to-geometry true
     }
-    
+
+    // Window Rules    
     window-rule {
       match app-id="firefox"
       default-column-width { proportion 0.4; }
@@ -128,12 +99,26 @@ in
       default-column-width { proportion 0.3; }
     }
 
+    window-rule {
+      geometry-corner-radius 20
+      clip-to-geometry true
+    }
+
+    layer-rule {
+        match namespace="^quickshell-wallpaper$"
+    }
+
+    layer-rule {
+        match namespace="^quickshell-overview$"
+        place-within-backdrop true
+    }
+
     // Keybindings
     binds {
       // Essential bindings
       Mod+Return { spawn "${pkgs.kitty}/bin/kitty"; }
-      Mod+D { spawn "sh" "-c" "~/.config/rofi/launcher/launcher.sh"; }
-      Mod+Escape { spawn "sh" "-c" "~/.config/rofi/powermenu/powermenu.sh"; }
+      Mod+D { spawn "noctalia-shell" "ipc" "call" "launcher" "toggle";}
+      Mod+Escape { spawn "noctalia-shell" "ipc" "call" "powerPanel" "toggle"; }
       Mod+Shift+E { quit; }
       Mod+Q { close-window; }
         

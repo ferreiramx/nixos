@@ -51,9 +51,22 @@
       inputs.home-manager.follows = "home-manager";
     };
 
+    # Niri
+    noctalia = {
+      url = "github:noctalia-dev/noctalia-shell";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+      inputs.quickshell.follows = "quickshell";
+    };
+
+    quickshell = {
+      url = "github:outfoxxed/quickshell";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+      
+    };
+
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, devenv, sops-nix, plasma-manager, ... }@inputs:
+  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, devenv, sops-nix, plasma-manager, noctalia, quickshell, ... }@inputs:
     let
       inherit (self) outputs;
       forEachSystem = nixpkgs.lib.genAttrs [ "x86_64-linux" ];
