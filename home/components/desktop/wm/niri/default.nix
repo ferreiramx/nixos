@@ -57,16 +57,19 @@ in
       }
       
       preset-column-widths {
-        proportion 0.34
+        proportion 0.33333
         proportion 0.5
       }
       
-      default-column-width { proportion 0.34; }
+      default-column-width { proportion 0.33333; }
     }
 
     // Spawn at startup
     spawn-at-startup "noctalia-shell"
     spawn-at-startup "xwayland-satellite"
+    environment {
+       	DISPLAY ":0"
+    }
     spawn-at-startup "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1"
 
     // No client-side decorations
