@@ -134,6 +134,8 @@ in
       Mod+Down { focus-window-down; }
       Mod+Up { focus-window-up; }
       Mod+Right { focus-column-right; }
+      MouseForward { focus-column-right; }
+      MouseBack { focus-column-left; }
         
       // Window movement
       Mod+Shift+H { move-column-left; }
