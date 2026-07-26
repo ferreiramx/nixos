@@ -35,6 +35,8 @@
     ];
 
   networking.hostName = "mugendramon";
+  # Story reader dev server, reachable from other devices on the LAN
+  networking.firewall.interfaces.enp39s0.allowedTCPPorts = [ 8000 ];
   time.timeZone = "America/Mexico_City";
   # i18n.defaultLocale = "en_US.utf8";
   services.displayManager.defaultSession = "niri";
