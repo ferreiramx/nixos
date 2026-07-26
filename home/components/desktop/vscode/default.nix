@@ -102,6 +102,12 @@ in
             version = "0.5.1";
             sha256 = "tXl9n6zRtHybUkpuPBnkko6S4tO2oT0SYomqCS3ODAE=";
           }
+          {
+            name = "claude-code";
+            publisher = "anthropic";
+            version = "2.0.0";
+            sha256 = "vd3ZT8iwmbUCeaHgiDGLzWehOj4j/hMinHiXQytwVz4=";
+          }
           # {
           #   name = "geminicodeassist";
           #   publisher = "google";

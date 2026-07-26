@@ -11,6 +11,7 @@
     plugins = with pkgs.xfce; [
       thunar-volman
       thunar-archive-plugin
+      tumbler
     ];
   };
 

@@ -59,13 +59,14 @@ in
       preset-column-widths {
         proportion 0.33333
         proportion 0.5
+        proportion 0.25
       }
       
       default-column-width { proportion 0.33333; }
     }
 
     // Spawn at startup
-    spawn-at-startup "noctalia-shell"
+    spawn-at-startup "quickshell" "-p" "/home/aferreira/projects/quickshell/shell.qml"
     spawn-at-startup "xwayland-satellite"
     environment {
        	DISPLAY ":0"
@@ -120,8 +121,11 @@ in
     binds {
       // Essential bindings
       Mod+Return { spawn "${pkgs.kitty}/bin/kitty"; }
-      Mod+D { spawn "noctalia-shell" "ipc" "call" "launcher" "toggle";}
-      Mod+Escape { spawn "noctalia-shell" "ipc" "call" "powerPanel" "toggle"; }
+      Mod+D { spawn "sh" "-c" "echo 'launcher.toggle' > /tmp/kikaiju-shell.pipe"; }
+      Mod+Space { spawn "sh" "-c" "echo 'dashboard.toggle' > /tmp/kikaiju-shell.pipe"; }
+      Mod+N { spawn "sh" "-c" "echo 'notifications.toggle' > /tmp/kikaiju-shell.pipe"; }
+      Mod+Escape { spawn "sh" "-c" "echo 'power.menu' > /tmp/kikaiju-shell.pipe"; }
+      Mod+Tab { spawn "sh" "-c" "echo 'settings.open' > /tmp/kikaiju-shell.pipe"; }
       Mod+Shift+E { quit; }
       Mod+Q { close-window; }
         
