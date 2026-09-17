@@ -1,5 +1,5 @@
 # TODO: Set proper AMD graphics config
-{ inputs, pkgs, ... }: {
+{ inputs, config, pkgs, ... }: {
   imports =
     [
       # Hardware
@@ -27,16 +27,35 @@
       ../common/optional/hardware/monitoring
       ../common/optional/hardware/printer
       ../common/optional/network/hosts.nix
+      ../common/optional/network/tailscale.nix
       ../common/optional/virt
       ../common/optional/work
 
       # Users for this machine
       ../common/users/aferreira
+
+      # Story reader as a service (services.subamiso-reader)
+      inputs.subamiso-reader.nixosModules.default
     ];
 
   networking.hostName = "mugendramon";
-  # Story reader dev server, reachable from other devices on the LAN
-  networking.firewall.interfaces.enp39s0.allowedTCPPorts = [ 8000 ];
+  # Story reader: runs as a service under my user, straight from the checkout,
+  # behind HTTP Basic auth (the hashed credentials line lives in this host's
+  # sops file; regenerate with `python server.py --hash-password aferreira`).
+  # Reachable over the tailnet only: Basic auth is cleartext over HTTP, and
+  # WireGuard is what encrypts it. Devices at home go through Tailscale too
+  # (it connects directly over the LAN, no relay), so no LAN port is opened.
+  services.subamiso-reader = {
+    enable = true;
+    user = "aferreira";
+    source = "/home/aferreira/projects/story/reader";
+    authFile = config.sops.secrets."subamiso-reader-auth".path;
+  };
+  sops.secrets."subamiso-reader-auth" = {
+    sopsFile = ./secrets.yaml;
+    owner = "aferreira";
+  };
+  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 8000 ];
   time.timeZone = "America/Mexico_City";
   # i18n.defaultLocale = "en_US.utf8";
   services.displayManager.defaultSession = "niri";

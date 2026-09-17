@@ -39,6 +39,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
   
+    # Story reader (nixosModules.default → services.subamiso-reader). A local
+    # checkout: after changing nix/module.nix there, run
+    #   nix flake lock --update-input subamiso-reader
+    subamiso-reader = {
+      url = "git+file:///home/aferreira/projects/story/reader";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+
     # vscode-server
     vscode-server = {
       url = "github:nix-community/nixos-vscode-server";
