@@ -55,7 +55,7 @@
     sopsFile = ./secrets.yaml;
     owner = "aferreira";
   };
-  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 8000 ];
+  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 8000 8765 ];
   time.timeZone = "America/Mexico_City";
   # i18n.defaultLocale = "en_US.utf8";
   services.displayManager.defaultSession = "niri";
