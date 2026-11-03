@@ -103,6 +103,15 @@ in
       default-column-width { proportion 0.3; }
     }
 
+    // Proton game overlays (e.g. Endfield's account linking) request fullscreen,
+    // which keeps niri from floating them above the game.
+    window-rule {
+      match app-id="^steam_app_" title="^UIPlatform$"
+      open-floating true
+      open-fullscreen false
+      open-focused true
+    }
+
     window-rule {
       geometry-corner-radius 20
       clip-to-geometry true
