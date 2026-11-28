@@ -69,7 +69,13 @@
     quickshell = {
       url = "github:outfoxxed/quickshell";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
-      
+
+    };
+
+    # Claude Desktop (unofficial Linux repackage)
+    claude-desktop = {
+      url = "github:aaddrick/claude-desktop-debian";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
   };

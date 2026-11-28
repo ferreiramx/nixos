@@ -85,6 +85,10 @@ in
        	DISPLAY ":0"
     }
     spawn-at-startup "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1"
+    // Finish initializing the gnome-keyring daemon PAM started and unlocked at
+    // login. GNOME's autostart entry does this, but it's OnlyShowIn=GNOME, so
+    // without it the unlocked daemon is lost and apps get a locked one + prompt.
+    spawn-at-startup "/run/wrappers/bin/gnome-keyring-daemon" "--start" "--components=secrets"
 
     // No client-side decorations
     prefer-no-csd

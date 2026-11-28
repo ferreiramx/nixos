@@ -15,6 +15,7 @@
       ../common/optional/desktop/office
       ../common/optional/desktop/media
       ../common/optional/desktop/web
+      ../common/optional/desktop/claude-desktop.nix
       ../common/optional/desktop/dm/sddm
       # ../common/optional/desktop/wm/hyprland  # Disabled to avoid conflicts with niri
       ../common/optional/desktop/wm/kde
