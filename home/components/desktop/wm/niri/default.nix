@@ -4,6 +4,17 @@ let
   nix-colors-lib = inputs.nix-colors.lib-contrib { inherit pkgs; };
 in
 {
+  # Plasma 6 ships an XDG autostart entry for xwaylandvideobridge. Outside
+  # KDE it just shows up as an empty tiled window, so skip it under niri.
+  xdg.configFile."autostart/org.kde.xwaylandvideobridge.desktop".text = ''
+    [Desktop Entry]
+    Type=Application
+    Name=Xwayland Video Bridge
+    Exec=xwaylandvideobridge
+    NoDisplay=true
+    NotShowIn=niri;
+  '';
+
   # Write Niri configuration in KDL format
   xdg.configFile."niri/config.kdl".text = ''
     // Input configuration
@@ -30,7 +41,9 @@ in
         scroll-method "two-finger"
       }
       
-      focus-follows-mouse
+      // Don't scroll the view when the pointer lands on a partially
+      // off-screen window at the edge; only focus fully visible ones.
+      focus-follows-mouse max-scroll-amount="0%"
     }
 
     // Outputs configuration

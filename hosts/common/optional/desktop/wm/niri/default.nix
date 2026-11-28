@@ -5,6 +5,11 @@
   };
 
   services.dbus.enable = true;
+
+  # Screen locker for the quickshell power menu's LOCK button. Without the PAM
+  # service, swaylock falls back to the deny-all "other" policy and rejects
+  # every password.
+  security.pam.services.swaylock = { };
   
   # Wayland environment variables
   environment.sessionVariables = {
@@ -56,5 +61,6 @@
     inputs.noctalia.packages.${system}.default
     inputs.quickshell.packages.${system}.default
     polkit_gnome  # Polkit authentication agent
+    swaylock  # Screen locker (quickshell LOCK button runs `swaylock -f`)
   ];
 }
