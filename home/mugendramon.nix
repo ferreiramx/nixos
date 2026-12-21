@@ -11,7 +11,8 @@ in
     ./components/term/kitty
 
     ./components/desktop
-    ./components/desktop/wm/hyprland
+    # ./components/desktop/wm/hyprland
+    ./components/desktop/wm/niri
     ./components/desktop/vscode
     ./components/desktop/spotify
     ./components/desktop/browser

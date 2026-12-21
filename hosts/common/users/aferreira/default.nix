@@ -19,6 +19,7 @@ in
       "git"
       "libvirtd"
       "kvm"
+      "render"
     ];
     packages = [ pkgs.home-manager ];
     hashedPasswordFile = config.sops.secrets.aferreira.path;
