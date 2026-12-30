@@ -4,6 +4,7 @@
   imports = [
     inputs.nix-colors.homeManagerModule
     inputs.spicetify-nix.homeManagerModules.default
+    inputs.plasma-manager.homeManagerModules.plasma-manager
   ] ++ (builtins.attrValues outputs.homeManagerModules);
 
   programs.home-manager.enable = true;

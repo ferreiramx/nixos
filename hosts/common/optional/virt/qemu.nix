@@ -1,9 +1,11 @@
 { pkgs, ... }: {
-  # environment.systemPackages = with pkgs; [
-  #   qemu_full
-  #   virt-manager
-  # ];
-  virtualisation.libvirtd.enable = true;
+  virtualisation.libvirtd = {
+    enable = true;
+    qemu = {
+      package = pkgs.qemu_kvm;
+      runAsRoot = true;
+    };
+  };
   programs.virt-manager.enable = true;
   virtualisation.spiceUSBRedirection.enable = true;
 }

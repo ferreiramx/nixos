@@ -14,10 +14,14 @@
     #   mesonFlags = oldAttrs.mesonFlags ++ [ "-Dexperimental=true" ];
     # });
 
-    # Use claude-code from unstable
-    claude-code = (import inputs.nixpkgs-unstable {
+    # Use claude-code from unstable, with a vendored manifest so we can track
+    # upstream releases without waiting for nixpkgs to bump it.
+    # Refresh with: ./overlays/claude-code/update.sh
+    claude-code = ((import inputs.nixpkgs-unstable {
       system = prev.system;
       config.allowUnfree = true;
-    }).claude-code;
+    }).claude-code).override {
+      manifest = final.lib.importJSON ./claude-code/manifest.json;
+    };
   };
 }

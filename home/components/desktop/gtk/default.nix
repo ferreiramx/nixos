@@ -4,7 +4,7 @@ let
 in
 {
   gtk = {
-    enable = true;
+    enable = false;
     theme = {
       package = nix-colors-lib.gtkThemeFromScheme {
         scheme = config.colorScheme;

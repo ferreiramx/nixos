@@ -39,14 +39,48 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
   
+    # Story reader (nixosModules.default → services.subamiso-reader). A local
+    # checkout: after changing nix/module.nix there, run
+    #   nix flake lock --update-input subamiso-reader
+    subamiso-reader = {
+      url = "git+file:///home/aferreira/projects/story/reader";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+
     # vscode-server
     vscode-server = {
       url = "github:nix-community/nixos-vscode-server";
     };
 
+    # plasma-manager
+    plasma-manager = {
+      url = "github:nix-community/plasma-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
+
+    # Niri
+    noctalia = {
+      url = "github:noctalia-dev/noctalia-shell";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+      inputs.quickshell.follows = "quickshell";
+    };
+
+    quickshell = {
+      url = "github:outfoxxed/quickshell";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+
+    };
+
+    # Claude Desktop (unofficial Linux repackage)
+    claude-desktop = {
+      url = "github:aaddrick/claude-desktop-debian";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, devenv, sops-nix, ... }@inputs:
+  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, devenv, sops-nix, plasma-manager, noctalia, quickshell, ... }@inputs:
     let
       inherit (self) outputs;
       forEachSystem = nixpkgs.lib.genAttrs [ "x86_64-linux" ];
