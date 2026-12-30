@@ -19,6 +19,7 @@
       
       # Users for this machine
       ../common/users/aferreira
+      ../common/users/rr-remote
     ];
 
   networking.hostName = "gigadramon";
