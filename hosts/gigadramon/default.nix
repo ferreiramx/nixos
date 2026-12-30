@@ -14,7 +14,8 @@
       ../common/optional/homeassistant
 
       # Self-Hosted Services
-      ../common/optional/server/actualbudget
+      # ../common/optional/server/actualbudget
+      ../common/optional/server/blocky
       
       # Users for this machine
       ../common/users/aferreira

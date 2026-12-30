@@ -43,9 +43,15 @@
 
   virtualisation.oci-containers = {
     containers.homeassistant = {
-      volumes = [ "home-assistant:/config" "/var/run/dbus:/var/run/dbus" "/var/run/avahi-daemon/socket:/var/run/avahi-daemon/socket" "/run/dbus:/run/dbus:ro"];
+      volumes = [ 
+        "home-assistant:/config" 
+        "/var/run/dbus:/var/run/dbus" 
+        "/var/run/avahi-daemon/socket:/var/run/avahi-daemon/socket" 
+        "/run/dbus:/run/dbus:ro"
+        "${pkgs.callPackage ../../../../pkgs/home-assistant/pawsync {}}/custom_components/pawsync:/config/custom_components/pawsync:ro"
+        ];
       environment.TZ = "America/Mexico_City";
-      image = "ghcr.io/home-assistant/home-assistant:stable";
+      image = "ghcr.io/home-assistant/home-assistant:2025.3";
       extraOptions = [ 
         "--network=host" 
       ];
@@ -147,5 +153,10 @@
   system.activationScripts.dyson_cloud.text = ''
     mkdir -p "/var/lib/hass/custom_components"
     ln -sfn "${(pkgs.callPackage ../../../../pkgs/home-assistant/dyson/cloud {})}" "/var/lib/hass/custom_components/dyson_cloud"
-  ''; 
+  '';
+
+  # system.activationScripts.pawsync.text = ''
+  #   mkdir -p "/var/lib/hass/custom_components"
+  #   ln -sfn "${(pkgs.callPackage ../../../../pkgs/home-assistant/pawsync {})}" "/var/lib/hass/custom_components/pawsync"
+  # '';
 }
